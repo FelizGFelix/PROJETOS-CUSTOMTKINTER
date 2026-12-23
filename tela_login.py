@@ -9,7 +9,7 @@ class APP(ctk.CTk):
     #CONFIGURAÇÕES DA JANELA:
     def configuracoes_janela(self):
         self.title("Tela de Login")
-        self.geometry("700x400")
+        self.geometry("700x450")
         self.resizable(False, False)
 
     #TELA DE LOGIN:
@@ -19,7 +19,7 @@ class APP(ctk.CTk):
         self.titulo_label.pack()
 
         #CRIA O QUADRADO CINZA NA TELA:
-        self.frame_login = ctk.CTkFrame(self, width=350, height=300)
+        self.frame_login = ctk.CTkFrame(self, width=350, height=350)
         self.frame_login.pack()
         self.frame_login.grid_propagate(False)
 
@@ -31,6 +31,8 @@ class APP(ctk.CTk):
         self.ver_senha = ctk.CTkCheckBox(self.frame_login, text="Ver senha", font=("Century Gothic bold", 15)).grid(row=6, column=0, pady=10, padx=10)
 
         self.btn_login = ctk.CTkButton(self.frame_login, width=100, text="Fazer login", font=("Century Gothic bold", 20)).grid(row=10, column=0, pady=30, padx=30)
+
+        self.cadastro = ctk.CTkButton(self.frame_login, width=100, text="Cadastre-se", font=("Century Gothic bold", 20), fg_color="green").grid(row=11, column=0, pady=1, padx=10)
 
 if __name__ ==  "__main__":
     app = APP()
