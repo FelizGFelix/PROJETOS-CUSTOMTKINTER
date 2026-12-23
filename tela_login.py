@@ -1,4 +1,5 @@
 import customtkinter as ctk
+from CTkMessagebox import CTkMessagebox
 
 class APP(ctk.CTk):
     def __init__(self):
@@ -63,8 +64,25 @@ class APP(ctk.CTk):
         self.ver_senha = ctk.CTkCheckBox(self.frame_cadastro, text="Ver senha", font=("Century Gothic bold", 15),  command=self.mostrar_senha_cadastro)
         self.ver_senha.grid(row=6, column=0, pady=10, padx=10)
 
-        self.btn_cadastro = ctk.CTkButton(self.frame_cadastro, width=100, text="Fazer Cadastro", font=("Century Gothic bold", 20), fg_color="green")
+        self.btn_cadastro = ctk.CTkButton(self.frame_cadastro, width=100, text="Fazer Cadastro", font=("Century Gothic bold", 20), fg_color="green", command=self.cadastro_realizado)
         self.btn_cadastro.grid(row=10, column=0, pady=30, padx=30)
+
+    def cadastro_realizado(self):
+        #CONFERE SE EXISTE ALGUM VALOR NO CADASTRO:
+        usuario = self.username_cadastro_entry.get()
+        senha = self.user_senha_cadastro_entry.get()
+
+        if usuario == "" and senha == "":
+            CTkMessagebox(self, title="Erro Cadastro", message="Cadastro não pode ser realizado pois algum dos campos está vazio!")
+
+        else:
+            CTkMessagebox(self, title="Cadastro realizado", message="Cadastro realizado com sucesso!")
+
+            #REMOVER A TELA DE CADASTRO E VOLTAR PARA O LOGIN:
+            self.titulo_label.destroy()
+            self.frame_cadastro.destroy()
+            self.tela_login()
+
 
     #MOSTRAR OU ESCONDER A SENHA DO LOGIN:
     def mostrar_senha_login(self):
