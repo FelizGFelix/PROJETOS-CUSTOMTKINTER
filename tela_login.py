@@ -1,7 +1,21 @@
 import customtkinter as ctk
 from CTkMessagebox import CTkMessagebox
+import sqlite3
 
-class APP(ctk.CTk):
+class BackEnd():
+    def __init__(self):
+        super().__init__()
+
+    def limpa_entry_cadastro(self):
+        self.username_cadastro_entry.delete(0, ctk.END)
+        self.user_senha_cadastro_entry.delete(0, ctk.END)
+
+    def limpa_entry_login(self):
+        self.username_login_entry.delete(0, ctk.END)
+        self.user_senha_login_entry.delete(0, ctk.END)
+
+
+class APP(ctk.CTk, BackEnd):
     def __init__(self):
         super().__init__()
         self.configuracoes_janela()
