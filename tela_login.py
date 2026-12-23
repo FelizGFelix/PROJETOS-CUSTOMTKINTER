@@ -23,16 +23,63 @@ class APP(ctk.CTk):
         self.frame_login.pack()
         self.frame_login.grid_propagate(False)
 
-        #PEGAR AS INFORMAÇÕES DO USUÁRIO:
-        self.username_login_entry = ctk.CTkEntry(self.frame_login, width=300, placeholder_text="Digite o seu usuário",  font=("Century Gothic bold", 20)).grid(row=1, column=0, pady=10, padx=10)
+        #PEGAR AS INFORMAÇÕES DO USUÁRIO PARA O LOGIN:
+        self.username_login_entry = ctk.CTkEntry(self.frame_login, width=300, placeholder_text="Digite o seu usuário",  font=("Century Gothic bold", 20))
+        self.username_login_entry.grid(row=1, column=0, pady=10, padx=10)
 
-        self.user_senha_login_entry = ctk.CTkEntry(self.frame_login, width=300, placeholder_text="Digite a sua senha",  font=("Century Gothic bold", 20)).grid(row=5, column=0, pady=30, padx=30)
+        self.user_senha_login_entry = ctk.CTkEntry(self.frame_login, width=300, placeholder_text="Digite a sua senha",  font=("Century Gothic bold", 20), show="#")
+        self.user_senha_login_entry.grid(row=5, column=0, pady=30, padx=30)
 
-        self.ver_senha = ctk.CTkCheckBox(self.frame_login, text="Ver senha", font=("Century Gothic bold", 15)).grid(row=6, column=0, pady=10, padx=10)
+        self.ver_senha = ctk.CTkCheckBox(self.frame_login, text="Ver senha", font=("Century Gothic bold", 15), command=self.mostrar_senha_login)
+        self.ver_senha.grid(row=6, column=0, pady=10, padx=10)
 
-        self.btn_login = ctk.CTkButton(self.frame_login, width=100, text="Fazer login", font=("Century Gothic bold", 20)).grid(row=10, column=0, pady=30, padx=30)
+        self.btn_login = ctk.CTkButton(self.frame_login, width=100, text="Fazer login", font=("Century Gothic bold", 20))
+        self.btn_login.grid(row=10, column=0, pady=30, padx=30)
 
-        self.cadastro = ctk.CTkButton(self.frame_login, width=100, text="Cadastre-se", font=("Century Gothic bold", 20), fg_color="green").grid(row=11, column=0, pady=1, padx=10)
+        self.cadastro = ctk.CTkButton(self.frame_login, width=100, text="Cadastre-se", font=("Century Gothic bold", 20), fg_color="green", command=self.tela_cadastro)
+        self.cadastro.grid(row=11, column=0, pady=1, padx=10)
+
+    #TELA DE CADASTRO:
+    def tela_cadastro(self):
+        #REMOVER A TELA ANTERIOR:
+        self.titulo_label.destroy()
+        self.frame_login.destroy()
+
+        self.titulo_label = ctk.CTkLabel(self, text="Sistema de Cadastro\n", font=("Century Gothic bold", 20))
+        self.titulo_label.pack()
+
+        #CRIA O QUADRADO CINZA DO CADASTRO:
+        self.frame_cadastro = ctk.CTkFrame(self, width=350, height=350)
+        self.frame_cadastro.pack()
+        self.frame_cadastro.grid_propagate(False)
+
+        #PEGAR AS INFORMAÇÕES DO USUÁRIO PARA O CADASTRO:
+        self.username_cadastro_entry = ctk.CTkEntry(self.frame_cadastro, width=300, placeholder_text="Crie o seu usuário",  font=("Century Gothic bold", 20))
+        self.username_cadastro_entry.grid(row=1, column=0, pady=10, padx=10)
+        
+        self.user_senha_cadastro_entry = ctk.CTkEntry(self.frame_cadastro, width=300, placeholder_text="Crie a sua senha",  font=("Century Gothic bold", 20), show="#")
+        self.user_senha_cadastro_entry.grid(row=5, column=0, pady=30, padx=30)
+
+        self.ver_senha = ctk.CTkCheckBox(self.frame_cadastro, text="Ver senha", font=("Century Gothic bold", 15),  command=self.mostrar_senha_cadastro)
+        self.ver_senha.grid(row=6, column=0, pady=10, padx=10)
+
+        self.btn_cadastro = ctk.CTkButton(self.frame_cadastro, width=100, text="Fazer Cadastro", font=("Century Gothic bold", 20), fg_color="green")
+        self.btn_cadastro.grid(row=10, column=0, pady=30, padx=30)
+
+    #MOSTRAR OU ESCONDER A SENHA DO LOGIN:
+    def mostrar_senha_login(self):
+        if self.ver_senha.get() == 1:                         
+            self.user_senha_login_entry.configure(show="")    
+        else:                                                
+            self.user_senha_login_entry.configure(show="#")  
+
+    #MOSTRAR OU ESCONDER A SENHA DO CADASTRO:
+    def mostrar_senha_cadastro(self):
+        if self.ver_senha.get() == 1:
+            self.user_senha_cadastro_entry.configure(show="")
+        else:
+            self.user_senha_cadastro_entry.configure(show="#")
+        
 
 if __name__ ==  "__main__":
     app = APP()
