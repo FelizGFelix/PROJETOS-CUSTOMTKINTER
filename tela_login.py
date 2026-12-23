@@ -30,7 +30,7 @@ class APP(ctk.CTk):
 
         self.ver_senha = ctk.CTkCheckBox(self.frame_login, text="Ver senha", font=("Century Gothic bold", 15)).grid(row=6, column=0, pady=10, padx=10)
 
-        self.btn_login = ctk.CTkButton(self.frame_login, width=100, text="Finalize o seu login", font=("Century Gothic bold", 20)).grid(row=10, column=0, pady=30, padx=30)
+        self.btn_login = ctk.CTkButton(self.frame_login, width=100, text="Fazer login", font=("Century Gothic bold", 20)).grid(row=10, column=0, pady=30, padx=30)
 
 if __name__ ==  "__main__":
     app = APP()
