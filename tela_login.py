@@ -1,7 +1,6 @@
 import customtkinter as ctk
 from CTkMessagebox import CTkMessagebox
 import sqlite3
-from sqlalchemy import create_engine
 
 class BackEnd():
     def limpa_entry_cadastro(self):
